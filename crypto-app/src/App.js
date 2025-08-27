@@ -4,46 +4,50 @@ import axios from "axios"
 
 function App() {
   const [allData, setData] = useState([]);
-  const [info, setInfo] = useState([]);
+  const [info, setInfo] = useState({});
   const [pageNumber, setPageNumber] = useState(1);
 
-  const data = async() =>{
+  const fetchData = async (page = 1) => {
     try {
-      const res = await axios.get(`https://rickandmortyapi.com/api/character/?page=${pageNumber}`);
+      const res = await axios.get(`https://rickandmortyapi.com/api/character/?page=${page}`);
       setData(res.data.results);
       setInfo(res.data.info);
-      console.log(res.data)
     } catch (error) {
-      if (error) console.log(error);
+      console.log(error);
     }
-  }
+  };
 
   useEffect(() => {
-    data();
-  }, []);
-  
-  console.log(allData)
+    fetchData(pageNumber);
+  }, [pageNumber]);
 
   return (
     <div className='app'>
       <h2 className='page_title'>Rick and Morty Characters</h2>
-     <div className='container'>
-      {allData.map((dt) => (
-        <div className="profile" key={dt.id}>
-          <img src={dt.image} alt={dt.name} />
-          <h4>Name: <span style={
-            {color: "pink"}
-          }>{dt.name}</span></h4>
-          <h4 className='gender'><span style={
-            {color: "red"}
-          }>{dt.gender}</span></h4>
-        </div>
-      ))}
+      <div className='container'>
+        {allData.map((dt) => (
+          <div className="profile" key={dt.id}>
+            <img src={dt.image} alt={dt.name} />
+            <h4><span style={{ color: "pink" }}>{dt.name}</span></h4>
+            <h4 className='gender'><span style={{ color: "red" }}>{dt.gender}</span></h4>
+            <span className='status'>{dt.status}</span>
+          </div>
+        ))}
       </div>
       <div className='pagination'>
-        <button onClick={() => setPageNumber(pageNumber - 1)} disabled={pageNumber === 1}>Prev</button>
+        <button
+          onClick={() => setPageNumber(pageNumber - 1)}
+          disabled={pageNumber === 1}
+        >
+          Prev
+        </button>
         <span>{pageNumber}</span>
-        <button onClick={() => setPageNumber(pageNumber + 1)} disabled={pageNumber === info.pages}>Next</button>
+        <button
+          onClick={() => setPageNumber(pageNumber + 1)}
+          disabled={pageNumber === info.pages}
+        >
+          Next
+        </button>
       </div>
     </div>
   );

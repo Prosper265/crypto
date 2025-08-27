@@ -57,3 +57,44 @@ code {
   object-fit: cover;
   margin-bottom: 10px;
 }
+
+.pagination {
+  text-align: center;
+  margin: 20px 0;
+}
+.pagination button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 0 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pagination button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.pagination span {
+  font-size: 20px;
+  margin: 0 10px;
+  color: white;
+} 
+
+
+.status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  background-color: rgba(89, 88, 168, 0.719);
+  opacity: 0.5;
+}
+

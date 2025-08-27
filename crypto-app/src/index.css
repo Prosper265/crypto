@@ -37,6 +37,7 @@ code {
   text-align: center;
   width: 200px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
 }
 
 .profile:hover {
@@ -56,6 +57,19 @@ code {
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 10px;
+}
+
+.full-profile {
+  display: flex;
+  gap: 20px;
+  justify-content: space-evenly;
+  background-color: rgba(1, 12, 32, 0.623);
+  color: aqua;
+  border-radius: 40px;
+  padding: 20px;
+  width: 70%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
 }
 
 .pagination {
@@ -80,11 +94,11 @@ code {
   background-color: #0056b3;
 }
 
-.pagination span {
-  font-size: 20px;
-  margin: 0 10px;
+.pagination .page-number{
   color: white;
-} 
+  font-weight: bold;
+  margin: 10px;
+}
 
 
 .status {
@@ -98,3 +112,45 @@ code {
   opacity: 0.5;
 }
 
+.episode-list{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: rgba(1, 12, 32, 0.623);
+}
+
+
+.episode-item{
+  background-color: rgba(89, 88, 168, 0.719);
+  opacity: 0.5;
+  margin: 5px;
+  padding: 5px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.episode-item:hover {
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.episode h3{
+  text-align: center;
+}
+.episode {
+  flex: 1;
+}
+
+.back-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 40px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.back-btn:hover {
+  background-color: #0056b3;
+  transition: all 0.3s ease;
+}

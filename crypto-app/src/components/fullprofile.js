@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import Episodes from "./episode";
+import Origin from "../origin";
+import Location from "./location";
 
 
 function FullProfile({ character }) {
@@ -19,9 +21,19 @@ function FullProfile({ character }) {
         <>
             <div className="full-profile">
                 <div>
-                    <h2>{details.name}</h2>
+                    <h2 style={
+                        { color: "pink" }
+                    }>{details.name}</h2>
                     <img src={details.image} alt={details.name} />
                     <p><strong>Species:</strong> {details.species}</p>
+                    <div className="location">
+                        <h3>Location:</h3>
+                        <Location location_url={details.location.url}/>
+                    </div>
+                    <div className="origin">
+                        <h3>Origin:</h3>
+                        <Origin  origin_url={details.origin.url}/>
+                    </div>
                 </div>
                 <div className="episode">
                     <h3>Featured Episodes:</h3>

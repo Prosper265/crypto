@@ -116,7 +116,9 @@ code {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  max-width: 800px;
+  width: 800px;
+  min-width: 150px;
+  box-sizing: border-box;
   padding: 10px;
   gap: 10px;
   background-color: rgba(1, 12, 32, 0.623);
@@ -144,6 +146,8 @@ code {
 .episode {
   flex: 1;
   padding: 10px;
+  min-width: 270px;
+  box-sizing: border-box;
 }
 
 .back-btn {

@@ -66,7 +66,12 @@ function App() {
           Next
         </button>
       </div>
+      <div style={{padding: '2em', textAlign: 'center', color: 'white'}}>
+        <h4>This is just a practice of how to work with APIs</h4>
+      </div>
     </div>
+
+    
   );
 }
 
